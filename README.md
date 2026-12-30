@@ -1,4 +1,4 @@
-# Learn Hub
+# LearnHub
 
 ## Digital Educational Library Platform for Secondary Schools in Malawi
 
