@@ -49,22 +49,38 @@ For local development with the default ports, the callback URLs are
 `http://localhost:4000/api/auth/oauth/facebook/callback`. Use HTTPS callback
 URLs for production.
 
-Install the Python service dependencies once:
+### Quick Start (Plug and Play)
 
-```sh
-python -m pip install -r backend/python/requirements.txt
+After cloning the repository, you can start all three services (frontend, Express API, and Python search/assistant API) with a single command. The startup scripts automatically install any missing Node/Python dependencies, create `backend/.env` from `backend/.env.example` if needed, and set up `.venv`:
+
+- **Windows** (double-click `start.bat` or run in terminal):
+
+```bat
+.\start.bat
 ```
 
-Then start the frontend, Express API, and Python search/assistant API together
-from the project root with:
+- **macOS / Linux**:
+
+```sh
+./start.sh
+```
+
+Or run directly from the project root with:
 
 ```sh
 npm run dev
 ```
 
-The command uses the project `.venv` Python interpreter when available. Set the
-`PYTHON` environment variable to use a different interpreter. Press Ctrl+C to
-stop the services.
+`npm run dev` uses the project `.venv` Python interpreter when available (preferring Python 3.11 on Windows). Set the `PYTHON` environment variable to use a different interpreter. Press Ctrl+C to stop the services.
+
+### AI Assistant API Configuration
+
+To use the AI assistant, configure at least one API key in `backend/.env` (created automatically from `backend/.env.example` on first run):
+
+- **Main API (Gemini):** set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL`).
+- **Fallback API (OpenAI):** set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`).
+
+The assistant uses Gemini as the primary provider and falls back to OpenAI if needed, but **it can run with just one API key configured**.
 
 The backend uses the `better-sqlite3` package (SQLite is embedded; no separate
 database server is needed). Its connection helper opens the configured database
