@@ -49,38 +49,24 @@ For local development with the default ports, the callback URLs are
 `http://localhost:4000/api/auth/oauth/facebook/callback`. Use HTTPS callback
 URLs for production.
 
-### Quick Start (Plug and Play)
+### Startup and Setup
 
-After cloning the repository, you can start all three services (frontend, Express API, and Python search/assistant API) with a single command. The startup scripts automatically install any missing Node/Python dependencies, create `backend/.env` from `backend/.env.example` if needed, and set up `.venv`:
+The repository includes single-command startup scripts that launch all three services (the React frontend, the Express API, and the Python search/assistant API). On startup, the scripts install any missing Node or Python dependencies, create `backend/.env` from `backend/.env.example` if absent, and set up the Python `.venv` environment:
 
-- **Windows** (double-click `start.bat` or run in terminal):
+- **Windows:** `.\start.bat` (or double-click `start.bat`)
+- **macOS / Linux:** `./start.sh`
+- **Direct npm command:** `npm run dev`
 
-```bat
-.\start.bat
-```
-
-- **macOS / Linux**:
-
-```sh
-./start.sh
-```
-
-Or run directly from the project root with:
-
-```sh
-npm run dev
-```
-
-`npm run dev` uses the project `.venv` Python interpreter when available (preferring Python 3.11 on Windows). Set the `PYTHON` environment variable to use a different interpreter. Press Ctrl+C to stop the services.
+`npm run dev` uses the project `.venv` Python interpreter when available (preferring Python 3.11 on Windows). The `PYTHON` environment variable overrides the interpreter path. Pressing Ctrl+C stops all services.
 
 ### AI Assistant API Configuration
 
-To use the AI assistant, configure at least one API key in `backend/.env` (created automatically from `backend/.env.example` on first run):
+The Python search/assistant service uses two AI provider APIs configured in `backend/.env` (initialized from `backend/.env.example`):
 
-- **Main API (Gemini):** set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL`).
-- **Fallback API (OpenAI):** set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`).
+- **Main API (Gemini):** `GEMINI_API_KEY` (with `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL`).
+- **Fallback API (OpenAI):** `OPENAI_API_KEY` (with `OPENAI_MODEL`).
 
-The assistant uses Gemini as the primary provider and falls back to OpenAI if needed, but **it can run with just one API key configured**.
+The assistant routes requests through Gemini as the primary provider and falls back to OpenAI when needed. The service operates with either both keys configured or with only one API key configured.
 
 The backend uses the `better-sqlite3` package (SQLite is embedded; no separate
 database server is needed). Its connection helper opens the configured database
@@ -483,21 +469,15 @@ The system should support resource versioning so that corrections and curriculum
 
 ---
 
-## Suggested Technology Stack
+## Technology Stack Used
 
-The technology stack may include:
-
-- React.
-- TypeScript.
-- Responsive web design.
-- Browser storage for local demo data.
-- Capacitor for a future mobile application.
-
-The exact technology stack may be adjusted as development requirements become clearer.
+- **Frontend:** React, React Router, Tailwind CSS, Zustand, Axios, `pdfjs-dist` / `react-pdf`
+- **Backend:** Node.js, Express, SQLite (`better-sqlite3`)
+- **Search & AI Assistant:** Python, Flask, `scikit-learn`, `pypdf`, Gemini API (primary) and OpenAI API (fallback)
 
 ---
 
-## Suggested Project Structure
+## Project Structure
 
 ```text
 src/
@@ -511,7 +491,7 @@ src/
 └── lib/
 ```
 
-Suggested feature areas:
+Feature areas:
 
 ```text
 Authentication
@@ -529,84 +509,6 @@ Recommendations
 Publisher Studio
 Administration
 ```
-
----
-
-## Development Phases
-
-### Phase 1: Foundation
-
-- Set up the project.
-- Implement authentication.
-- Create account types.
-- Implement email and phone verification.
-- Create profiles and school memberships.
-- Implement role-based access.
-
-### Phase 2: School profiles
-
-- Create school profiles.
-- Add logo and cover image uploads.
-- Add school verification.
-- Add school following.
-- Add school notifications.
-
-### Phase 3: Digital library
-
-- Add resource categories.
-- Add books and past papers.
-- Add school and teacher publishing.
-- Add publishing approval.
-- Add search and filters.
-- Add resource detail pages.
-
-### Phase 4: Personal library
-
-- Add saved resources.
-- Add personal collections.
-- Add downloads.
-- Add resource history.
-- Add saved searches.
-- Add version history.
-
-### Phase 5: Discover and questions
-
-- Add Discover tabs.
-- Add student questions.
-- Add teacher answers.
-- Add publisher notifications.
-- Add correct-answer marking.
-- Add likes and feedback.
-
-### Phase 6: Recommendations and analytics
-
-- Record user activity.
-- Add department recommendations.
-- Add school recommendations.
-- Add activity-based recommendations.
-- Add learning analytics.
-- Add goals and achievement features.
-
-### Phase 7: Accessibility and offline support
-
-- Add low-data downloads.
-- Add accessibility controls.
-- Add captions and transcripts.
-- Add offline synchronization.
-- Test performance on slow connections.
-
-### Phase 8: Testing and deployment
-
-- Test registration and verification.
-- Test role permissions.
-- Test school data boundaries.
-- Test resource publishing.
-- Test recommendations.
-- Test notifications.
-- Test responsive layouts.
-- Test accessibility.
-- Test backup and recovery.
-- Deploy the production version.
 
 ---
 
@@ -705,18 +607,4 @@ Submit a pull request
 
 ## Project Status
 
-The project is currently in the planning and design stage. The requirements, user roles, navigation structure, publishing rules, recommendation logic, and core features are being refined before full implementation begins.
-
----
-
-## Conclusion
-
-Learn Hub is a digital educational library platform intended to connect secondary school students, teachers, and schools with organized learning materials. The platform will provide a reliable place for discovering books, past papers, notes, pamphlets, revision resources, and videos.
-
-Its main purpose is to make learning resources easier to find and use. School publishing, teacher contributions, personalized recommendations, personal libraries, school updates, offline support, and book-related questions will provide additional support around the main digital library.
-
-The main learning process is:
-
-```text
-Find a resource → Save it → Use it → Ask questions → Receive help → Continue learning
-```
+Learn Hub was developed as a school mini-project. The React frontend, Express/SQLite backend, and Python search/AI assistant service are implemented and runnable locally using the startup scripts.
