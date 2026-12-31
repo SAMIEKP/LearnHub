@@ -9,11 +9,12 @@ import {
   IconRefresh,
   IconSettings,
   IconShieldCheck,
+  IconUpload,
   IconUser,
   IconFlag,
 } from "@tabler/icons-react";
 import apiClient from "../api/client";
-import { fetchResourceFile, listResourceReviewQueue, updateResourceReview, listResourceReports, updateResourceReport, deleteResource } from "../api/resources";
+import { fetchResourceFile, listResourceReviewQueue, updateResourceReview, listResourceReports, updateResourceReport, deleteResource, submitResource } from "../api/resources";
 import { useAppStore } from "../store/useAppStore";
 import { readStoredValue, writeStoredValue } from "../utils/storage";
 import { updateLocalSessionUser } from "../auth/localAuth";
@@ -87,6 +88,17 @@ export default function AdminDashboard() {
   const [resourceReviewActionId, setResourceReviewActionId] = useState("");
   const [resourcePreview, setResourcePreview] = useState(null);
   const [resourcePreviewLoading, setResourcePreviewLoading] = useState(false);
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [uploadFile, setUploadFile] = useState(null);
+  const [uploadForm, setUploadForm] = useState({
+    title: "",
+    postType: "Book",
+    subject: "",
+    formLevel: "Form 4",
+    description: "",
+  });
   const [resourceReviewFilter, setResourceReviewFilter] = useState("Pending review");
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -612,7 +624,7 @@ export default function AdminDashboard() {
                 {activeSection === "overview"
                   ? "Monitor Learn Hub activity and manage your community."
                   : activeSection === "access"
-                    ? "Manage account roles and Teacher publishing permissions."
+                    ? "Manage account roles and permissions."
                     : activeSection === "reports"
                       ? "Review and manage reports from the learning community."
                         : activeSection === "resources"
@@ -622,6 +634,19 @@ export default function AdminDashboard() {
                         : "Make the admin workspace work the way you prefer."}
               </p>
             </div>
+            {activeSection === "resources" && (
+              <button
+                type="button"
+                className="admin-dashboard-button refresh-button"
+                onClick={() => {
+                  setUploadError("");
+                  setIsUploadOpen(true);
+                }}
+              >
+                <IconUpload size={16} />
+                <span>Upload resource</span>
+              </button>
+            )}
             {activeSection === "overview" && (
               <button
                 type="button"
@@ -649,6 +674,19 @@ export default function AdminDashboard() {
             )}
           </div>
           <div className="admin-page-transition" key={activeSection}>
+            {activeSection === "resources" && (
+              <button
+                type="button"
+                className="admin-dashboard-button refresh-button"
+                onClick={() => {
+                  setUploadError("");
+                  setIsUploadOpen(true);
+                }}
+              >
+                <IconUpload size={16} />
+                <span>Upload resource</span>
+              </button>
+            )}
             {activeSection === "overview" && (
               <AnalyticsPanel
                 error={error}
@@ -769,6 +807,160 @@ export default function AdminDashboard() {
               <button type="button" className="resource-preview-close" aria-label="Close preview" onClick={closeResourcePreview}>×</button>
             </header>
             <ResourceFilePreview resource={resourcePreview} />
+          </section>
+        </div>
+      )}
+      {isUploadOpen && (
+        <div
+          className="resource-preview-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !isUploading) {
+              setIsUploadOpen(false);
+            }
+          }}
+        >
+          <section
+            className="resource-preview-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-upload-title"
+          >
+            <header className="resource-preview-header">
+              <div>
+                <span className="eyebrow">Admin upload</span>
+                <h2 id="admin-upload-title">Upload resource</h2>
+                <p>Publish a book, past paper, notes, or video directly.</p>
+              </div>
+              <button
+                type="button"
+                className="resource-preview-close"
+                aria-label="Close upload modal"
+                onClick={() => !isUploading && setIsUploadOpen(false)}
+              >
+                ×
+              </button>
+            </header>
+            <form
+              onSubmit={async (event) => {
+                event.preventDefault();
+                setUploadError("");
+                setIsUploading(true);
+                try {
+                  await submitResource({
+                    userId: user?.id,
+                    postType: uploadForm.postType,
+                    values: {
+                      title: uploadForm.title,
+                      subject: uploadForm.subject,
+                      formLevel: uploadForm.formLevel,
+                      description: uploadForm.description,
+                    },
+                    file: uploadFile,
+                  });
+                  setIsUploadOpen(false);
+                  setUploadFile(null);
+                  setUploadForm({
+                    title: "",
+                    postType: "Book",
+                    subject: "",
+                    formLevel: "Form 4",
+                    description: "",
+                  });
+                  void loadResourceReviews();
+                  void loadAnalytics();
+                } catch (err) {
+                  setUploadError(err.message || "Unable to upload resource.");
+                } finally {
+                  setIsUploading(false);
+                }
+              }}
+              style={{ display: "grid", gap: "12px", padding: "16px 0" }}
+            >
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span>Title</span>
+                <input
+                  type="text"
+                  required
+                  value={uploadForm.title}
+                  onChange={(e) => setUploadForm((prev) => ({ ...prev, title: e.target.value }))}
+                  placeholder="e.g. MSCE Biology Notes"
+                />
+              </label>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                <label style={{ display: "grid", gap: "4px" }}>
+                  <span>Type</span>
+                  <select
+                    value={uploadForm.postType}
+                    onChange={(e) => setUploadForm((prev) => ({ ...prev, postType: e.target.value }))}
+                  >
+                    <option value="Book">Book</option>
+                    <option value="Past Paper">Past Paper</option>
+                    <option value="Notes">Notes</option>
+                    <option value="Video">Video</option>
+                  </select>
+                </label>
+                <label style={{ display: "grid", gap: "4px" }}>
+                  <span>Form / Class</span>
+                  <select
+                    value={uploadForm.formLevel}
+                    onChange={(e) => setUploadForm((prev) => ({ ...prev, formLevel: e.target.value }))}
+                  >
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                    <option value="Form 3">Form 3</option>
+                    <option value="Form 4">Form 4</option>
+                  </select>
+                </label>
+              </div>
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span>Subject</span>
+                <input
+                  type="text"
+                  required
+                  value={uploadForm.subject}
+                  onChange={(e) => setUploadForm((prev) => ({ ...prev, subject: e.target.value }))}
+                  placeholder="e.g. Biology"
+                />
+              </label>
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span>Description</span>
+                <textarea
+                  rows={3}
+                  value={uploadForm.description}
+                  onChange={(e) => setUploadForm((prev) => ({ ...prev, description: e.target.value }))}
+                  placeholder="Brief summary of this resource"
+                />
+              </label>
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span>File (PDF, DOCX, or Video)</span>
+                <input
+                  type="file"
+                  required
+                  onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
+                />
+              </label>
+              {uploadError && (
+                <p role="alert" style={{ color: "#b91c1c", margin: 0 }}>{uploadError}</p>
+              )}
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
+                <button
+                  type="button"
+                  className="admin-dashboard-button"
+                  onClick={() => setIsUploadOpen(false)}
+                  disabled={isUploading}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="admin-dashboard-button refresh-button"
+                  disabled={isUploading}
+                >
+                  {isUploading ? "Uploading..." : "Upload resource"}
+                </button>
+              </div>
+            </form>
           </section>
         </div>
       )}

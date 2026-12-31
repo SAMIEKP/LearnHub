@@ -135,7 +135,7 @@ export default function Register() {
             <div className="input-wrapper">
               <select id="accountRole" name="role" value={formData.role} onChange={handleChange} required>
                 <option value="Student">Student</option>
-                <option value="Teacher">Teacher</option>
+                <option value="Admin">Admin</option>
               </select>
             </div>
           </div>

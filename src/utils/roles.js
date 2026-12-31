@@ -1,6 +1,5 @@
 export const USER_ROLES = Object.freeze({
   ADMIN: 'Admin',
-  TEACHER: 'Teacher',
   STUDENT: 'Student',
 });
 
