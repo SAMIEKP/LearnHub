@@ -23,18 +23,19 @@ export default function ResourceFilePreview({ resource }) {
   const isDocx = fileType.includes("wordprocessingml") || fileName.endsWith(".docx");
 
   useEffect(() => {
-    if (!isDocx || !docxRef.current) return undefined;
+    const container = docxRef.current;
+    if (!isDocx || !container) return undefined;
     let active = true;
     fetch(resource.previewUrl)
       .then((response) => {
         if (!response.ok) throw new Error("Unable to read this Word document.");
         return response.arrayBuffer();
       })
-      .then((buffer) => active && docxRef.current && renderDocx(buffer, docxRef.current))
+      .then((buffer) => active && container && renderDocx(buffer, container))
       .catch((previewError) => active && setError(previewError.message || "Unable to display this document."));
     return () => {
       active = false;
-      docxRef.current?.replaceChildren();
+      container?.replaceChildren();
     };
   }, [isDocx, resource.previewUrl]);
 

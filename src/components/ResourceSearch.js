@@ -89,6 +89,7 @@ export default function ResourceSearch({ compact = false, resources = [], onOpen
         <input
           id="book-search-input"
           type="search"
+          role="combobox"
           value={query}
           onChange={handleQueryChange}
           onFocus={(event) => {

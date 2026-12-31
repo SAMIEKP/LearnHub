@@ -3701,6 +3701,7 @@ function ResourceReaderPage({ resource, returnPage, onNavigate, onProgress }) {
     void renderDocument();
     return () => {
       isActive = false;
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       if (docxContainerRef.current) docxContainerRef.current.replaceChildren();
     };
   }, [isDocx, resource.fileUrl]);
@@ -3976,6 +3977,7 @@ function ProfilePage({
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     currentUser?.id,
     currentUser?.role,
@@ -4824,7 +4826,6 @@ function AppContent() {
   const [personalCollections, setPersonalCollections] = useState([]);
   const actionMessage = useAppStore((state) => state.actionMessage);
   const showGlobalAction = useAppStore((state) => state.showAction);
-  const logout = useAppStore((state) => state.logout);
   const authenticatedUser = useAppStore((state) => state.user);
   const replaceServerNotifications = useAppStore((state) => state.replaceServerNotifications);
   const clearStoredNotifications = useAppStore((state) => state.clearStoredNotifications);
@@ -7179,6 +7180,7 @@ function AppContent() {
       active = false;
       window.clearInterval(timer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage, authenticatedUser?.id, authenticatedUser?.role]);
 
   const feedDataReady =

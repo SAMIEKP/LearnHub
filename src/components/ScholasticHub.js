@@ -113,7 +113,8 @@ export default function ScholasticHub({
   const [typeFilter, setTypeFilter] = useState("All types");
   const [sortBy, setSortBy] = useState("relevance");
   const [collections, setCollections] = useState([]);
-  useEffect(() => { if (!signedInUser) return; listMyCollections().then(setCollections).catch(() => {}); }, [signedInUser?.id]);
+  const signedInUserId = signedInUser?.id;
+  useEffect(() => { if (!signedInUserId) return; listMyCollections().then(setCollections).catch(() => {}); }, [signedInUserId]);
 
   useEffect(() => {
     const searchQuery = query.trim();

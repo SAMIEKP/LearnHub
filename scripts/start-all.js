@@ -68,7 +68,14 @@ ensureSetup();
 const pythonCommand = process.env.PYTHON || localPython;
 
 const services = [
-  { name: 'frontend', command: npmCommand, args: ['start'], cwd: root, shell: isWin },
+  {
+    name: 'frontend',
+    command: npmCommand,
+    args: ['start'],
+    cwd: root,
+    shell: isWin,
+    env: { ...process.env, GENERATE_SOURCEMAP: 'false' },
+  },
   { name: 'backend', command: npmCommand, args: ['run', 'dev'], cwd: backend, shell: isWin },
   { name: 'search/assistant', command: pythonCommand, args: ['app.py'], cwd: pythonService, shell: false },
 ];
@@ -89,7 +96,7 @@ for (const service of services) {
   console.log(`[${service.name}] starting...`);
   const child = spawn(service.command, service.args, {
     cwd: service.cwd,
-    env: process.env,
+    env: service.env || process.env,
     stdio: 'inherit',
     shell: service.shell,
   });
