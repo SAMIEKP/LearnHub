@@ -193,9 +193,13 @@ export default function Login({ adminPortal = false }) {
           </>
         )}
 
-        {!adminPortal && <div className="auth-footer">
-          <p>Don't have an account? <Link to="/register" className="link">Sign up</Link></p>
-        </div>}
+        <div className="auth-footer">
+          {adminPortal ? (
+            <p>Need an admin account? <Link to="/admin/register" className="link">Sign up</Link></p>
+          ) : (
+            <p>Don't have an account? <Link to="/register" className="link">Sign up</Link></p>
+          )}
+        </div>
       </div>
     </div>
   );

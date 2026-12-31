@@ -209,14 +209,14 @@ router.post('/register', async (request, response) => {
   const email = typeof request.body?.email === 'string' ? request.body.email.trim().toLowerCase() : '';
   const password = typeof request.body?.password === 'string' ? request.body.password : '';
   const requestedRole = request.body?.role ?? 'Student';
-  const role = requestedRole === 'Teacher' || requestedRole === 'Student' ? requestedRole : null;
+  const role = requestedRole === 'Admin' || requestedRole === 'Student' ? requestedRole : null;
 
   if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
     response.status(400).json({ error: 'Enter a valid name and email address.' });
     return;
   }
   if (!role) {
-    response.status(400).json({ error: 'Choose Student or Teacher. Admin accounts are provisioned separately.' });
+    response.status(400).json({ error: 'Choose Student or Admin.' });
     return;
   }
   if (password.length < 8 || password.length > 128) {

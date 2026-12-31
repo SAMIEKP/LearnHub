@@ -7,7 +7,7 @@ import { API_BASE_URL } from '../api/client';
 import logo from '../assets/learnhub-logo.png';
 import './Auth.css';
 
-export default function Register() {
+export default function Register({ adminPortal = false }) {
   const navigate = useNavigate();
   const showAction = useAppStore((state) => state.showAction);
   const register = useAppStore((state) => state.register);
@@ -19,7 +19,6 @@ export default function Register() {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    role: 'Student',
     password: '',
     confirmPassword: '',
   });
@@ -60,11 +59,11 @@ export default function Register() {
         name: formData.fullName,
         email: formData.email,
         password: formData.password,
-        role: formData.role,
+        role: adminPortal ? 'Admin' : 'Student',
       });
       register(user);
       showAction('Account created successfully!');
-      navigate('/complete-profile');
+      navigate(adminPortal ? '/admin' : '/complete-profile');
     } catch (error) {
       setFeedback(error.message || 'Unable to create your account right now. Please try again.');
     } finally {
@@ -91,8 +90,8 @@ export default function Register() {
           <div className="auth-logo">
             <img src={logo} alt="Learn Hub logo" className="auth-logo-image" />
           </div>
-          <h1>Create account</h1>
-          <p>Join Learn Hub to discover educational resources</p>
+          <h1>{adminPortal ? 'Admin sign up' : 'Create account'}</h1>
+          <p>{adminPortal ? 'Create an administrator account for Learn Hub' : 'Join Learn Hub to discover educational resources'}</p>
         </div>
 
         <form className="auth-form auth-register-form" onSubmit={handleSubmit}>
@@ -127,16 +126,6 @@ export default function Register() {
                 required
                 autoComplete="email"
               />
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="accountRole">I am a</label>
-            <div className="input-wrapper">
-              <select id="accountRole" name="role" value={formData.role} onChange={handleChange} required>
-                <option value="Student">Student</option>
-                <option value="Admin">Admin</option>
-              </select>
             </div>
           </div>
 
@@ -195,14 +184,21 @@ export default function Register() {
           </button>
         </form>
 
-        <div className="auth-divider"><span>or sign up with</span></div>
-        <div className="social-buttons">
-          <button type="button" className="social-button google" onClick={() => handleSocialSignIn('google')} disabled={isLoading}><IconBrandGoogle size={18} /><span>Google</span></button>
-          <button type="button" className="social-button facebook" onClick={() => handleSocialSignIn('facebook')} disabled={isLoading}><IconBrandFacebook size={18} /><span>Facebook</span></button>
-        </div>
+        {!adminPortal && (
+          <>
+            <div className="auth-divider"><span>or sign up with</span></div>
+            <div className="social-buttons">
+              <button type="button" className="social-button google" onClick={() => handleSocialSignIn('google')} disabled={isLoading}><IconBrandGoogle size={18} /><span>Google</span></button>
+              <button type="button" className="social-button facebook" onClick={() => handleSocialSignIn('facebook')} disabled={isLoading}><IconBrandFacebook size={18} /><span>Facebook</span></button>
+            </div>
+          </>
+        )}
 
         <div className="auth-footer">
-          <p>Already have an account? <Link to="/login" className="link">Sign in</Link></p>
+          <p>
+            {adminPortal ? 'Already have an admin account? ' : 'Already have an account? '}
+            <Link to={adminPortal ? '/admin/login' : '/login'} className="link">Sign in</Link>
+          </p>
         </div>
       </div>
     </div>

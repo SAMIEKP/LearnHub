@@ -821,7 +821,7 @@ export default function AdminDashboard() {
           }}
         >
           <section
-            className="resource-preview-dialog"
+            className="resource-preview-dialog admin-upload-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="admin-upload-title"
@@ -875,9 +875,9 @@ export default function AdminDashboard() {
                   setIsUploading(false);
                 }
               }}
-              style={{ display: "grid", gap: "12px", padding: "16px 0" }}
+              className="admin-upload-form"
             >
-              <label style={{ display: "grid", gap: "4px" }}>
+              <label className="admin-upload-field">
                 <span>Title</span>
                 <input
                   type="text"
@@ -887,8 +887,8 @@ export default function AdminDashboard() {
                   placeholder="e.g. MSCE Biology Notes"
                 />
               </label>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                <label style={{ display: "grid", gap: "4px" }}>
+              <div className="admin-upload-row">
+                <label className="admin-upload-field">
                   <span>Type</span>
                   <select
                     value={uploadForm.postType}
@@ -900,7 +900,7 @@ export default function AdminDashboard() {
                     <option value="Video">Video</option>
                   </select>
                 </label>
-                <label style={{ display: "grid", gap: "4px" }}>
+                <label className="admin-upload-field">
                   <span>Form / Class</span>
                   <select
                     value={uploadForm.formLevel}
@@ -913,7 +913,7 @@ export default function AdminDashboard() {
                   </select>
                 </label>
               </div>
-              <label style={{ display: "grid", gap: "4px" }}>
+              <label className="admin-upload-field">
                 <span>Subject</span>
                 <input
                   type="text"
@@ -923,7 +923,7 @@ export default function AdminDashboard() {
                   placeholder="e.g. Biology"
                 />
               </label>
-              <label style={{ display: "grid", gap: "4px" }}>
+              <label className="admin-upload-field">
                 <span>Description</span>
                 <textarea
                   rows={3}
@@ -932,7 +932,7 @@ export default function AdminDashboard() {
                   placeholder="Brief summary of this resource"
                 />
               </label>
-              <label style={{ display: "grid", gap: "4px" }}>
+              <label className="admin-upload-field">
                 <span>File (PDF, DOCX, or Video)</span>
                 <input
                   type="file"
@@ -941,9 +941,9 @@ export default function AdminDashboard() {
                 />
               </label>
               {uploadError && (
-                <p role="alert" style={{ color: "#b91c1c", margin: 0 }}>{uploadError}</p>
+                <p role="alert" className="admin-upload-error">{uploadError}</p>
               )}
-              <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
+              <div className="admin-upload-actions">
                 <button
                   type="button"
                   className="admin-dashboard-button"

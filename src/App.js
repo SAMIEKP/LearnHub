@@ -123,6 +123,7 @@ import { hasRole } from "./utils/roles";
 import CompleteProfile from "./pages/CompleteProfile";
 import AdminDashboard from "./pages/AdminDashboard";
 import PasswordReset from "./pages/PasswordReset";
+import Register from "./pages/Register";
 import {
   createSocialComment,
   createSocialPost,
@@ -11719,6 +11720,13 @@ function AppRoutes() {
       <Navigate to="/admin" replace />
     ) : (
       <Login adminPortal />
+    );
+  }
+  if (pathname === "/admin/register" || pathname === "/admin/signup") {
+    return hasRole(user, "Admin") ? (
+      <Navigate to="/admin" replace />
+    ) : (
+      <Register adminPortal />
     );
   }
   if (pathname.startsWith("/admin")) {
