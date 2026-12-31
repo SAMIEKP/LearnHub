@@ -14,6 +14,7 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -45,6 +46,11 @@ export default function Register() {
 
     if (formData.password !== formData.confirmPassword) {
       setFeedback('Passwords do not match.');
+      return;
+    }
+
+    if (!agreedToTerms) {
+      setFeedback('You must agree to the Terms of Service and Privacy Policy to create an account.');
       return;
     }
 
@@ -171,7 +177,13 @@ export default function Register() {
 
           <div className="form-actions auth-register-terms">
             <label className="checkbox-label">
-              <input type="checkbox" name="terms" required />
+              <input
+                type="checkbox"
+                name="terms"
+                checked={agreedToTerms}
+                onChange={(e) => setAgreedToTerms(e.target.checked)}
+                required
+              />
               <span>I agree to the <a href="#terms" className="link">Terms of Service</a> and <a href="#privacy" className="link">Privacy Policy</a></span>
             </label>
           </div>
