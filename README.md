@@ -25,22 +25,48 @@ The platform focuses on books, past examination papers, subject notes, pamphlets
 <table align="center">
   <tr>
     <td align="center">
-      <strong>User Home Page</strong><br />
-      <img src="docs/screenshots/User%20Home%20Page.jpeg" alt="User Home Page" width="420" />
+      <strong>Home Page</strong><br />
+      <img src="docs/screenshots/Home%20page.png" alt="Home Page" width="420" />
     </td>
     <td align="center">
-      <strong>Library</strong><br />
-      <img src="docs/screenshots/Library.jpeg" alt="Library" width="420" />
+      <strong>Login Form</strong><br />
+      <img src="docs/screenshots/Login%20form.png" alt="Login Form" width="420" />
     </td>
   </tr>
   <tr>
     <td align="center">
-      <strong>Admin Home Dashboard</strong><br />
-      <img src="docs/screenshots/Admin%20Home%20Dashboard.jpeg" alt="Admin Home Dashboard" width="420" />
+      <strong>Signup Form</strong><br />
+      <img src="docs/screenshots/Signup%20form.png" alt="Signup Form" width="420" />
     </td>
     <td align="center">
-      <strong>Admin Access Management Dashboard</strong><br />
-      <img src="docs/screenshots/Admin%20Access%20Management%20Dashboard.jpeg" alt="Admin Access Management Dashboard" width="420" />
+      <strong>Library Page</strong><br />
+      <img src="docs/screenshots/Library%20Page.png" alt="Library Page" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Search Result Form</strong><br />
+      <img src="docs/screenshots/Search%20Result%20form.png" alt="Search Result Form" width="420" />
+    </td>
+    <td align="center">
+      <strong>Questions Form</strong><br />
+      <img src="docs/screenshots/Questions%20form.png" alt="Questions Form" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Resource Upload Form</strong><br />
+      <img src="docs/screenshots/Resource%20Upload%20form.png" alt="Resource Upload Form" width="420" />
+    </td>
+    <td align="center">
+      <strong>AI Assistance Model</strong><br />
+      <img src="docs/screenshots/AI%20Assistance%20Model.png" alt="AI Assistance Model" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <strong>Admin Dashboard</strong><br />
+      <img src="docs/screenshots/Admin%20DashBoard.png" alt="Admin Dashboard" width="420" />
     </td>
   </tr>
 </table>
