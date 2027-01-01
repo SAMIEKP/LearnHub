@@ -598,12 +598,9 @@ function MobileScholasticMenu({
             ["scholastic-collections", "My Collections", IconBook],
             ["scholastic-review", "Review Queue", IconCheck],
             ["scholastic-docs", "System Guide", IconBook],
-            ["publisher-studio", "Post a book", IconFileText],
           ]
             .filter(
-              ([page]) =>
-                (page !== "publisher-studio" || canOpenPublisherStudio) &&
-                (page !== "scholastic-review" || canReviewResources),
+              ([page]) => page !== "scholastic-review" || canReviewResources,
             )
             .map(([page, label, ItemIcon]) => (
               <button
@@ -7351,16 +7348,6 @@ function AppContent() {
             <IconSchool size={17} stroke={2} />
             <span>Scholastic Hub</span>
           </a>
-          {canOpenPublisherStudio && (
-            <button
-              type="button"
-              className={`sidebar-link sidebar-post-book ${currentPage === "publisher-studio" ? "active" : ""}`}
-              onClick={() => navigateTo("publisher-studio")}
-            >
-              <IconFileText size={17} stroke={2} />
-              <span>Post a book</span>
-            </button>
-          )}
         </nav>
 
         <div className="sidebar-footer">
@@ -7500,13 +7487,10 @@ function AppContent() {
                       ["scholastic-collections", "My Collections", IconBook],
                       ["scholastic-review", "Review Queue", IconCheck],
                       ["scholastic-docs", "System Guide", IconBook],
-                      ["publisher-studio", "Post a book", IconFileText],
                     ]
                       .filter(
                         ([page]) =>
-                          (page !== "publisher-studio" ||
-                            canOpenPublisherStudio) &&
-                          (page !== "scholastic-review" || canReviewResources),
+                          page !== "scholastic-review" || canReviewResources,
                       )
                       .map(([page, label, ItemIcon]) => (
                         <button

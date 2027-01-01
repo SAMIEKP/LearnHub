@@ -14,7 +14,7 @@
 
 ## Digital Educational Library Platform for Secondary Schools in Malawi
 
-Learn Hub is a digital educational library platform designed to improve access to organized learning and teaching resources for secondary schools in Malawi. The platform allows verified schools and teachers to publish educational materials while students and teachers can discover, read, save, download, and discuss resources.
+Learn Hub is a digital educational library platform designed to improve access to organized learning resources for secondary schools in Malawi. Administrators publish and manage educational materials while students can discover, read, save, download, and discuss resources.
 
 The platform focuses on books, past examination papers, subject notes, pamphlets, revision guides, and educational video tutorials. It also provides school profiles, personalized recommendations, personal libraries, school updates, and student questions linked to learning resources.
 
@@ -75,7 +75,7 @@ The platform focuses on books, past examination papers, subject notes, pamphlets
 
 ## Project Purpose
 
-Many students and teachers have limited access to quality learning materials. Textbooks may be insufficient, outdated, or unevenly distributed, while past examination papers, revision notes, and teaching resources may be difficult to locate.
+Many students have limited access to quality learning materials. Textbooks may be insufficient, outdated, or unevenly distributed, while past examination papers and revision notes may be difficult to locate.
 
 Learn Hub addresses this challenge by providing a centralized digital library where approved educational materials can be organized according to subject, department, class, school, publisher, and resource type.
 
@@ -160,39 +160,32 @@ preferences are stored in the backend SQLite database and shared with other
 signed-in browsers connected to the same backend. The Discover feed refreshes
 automatically while open and when the browser tab regains focus.
 
-Books, papers, and videos published by signed-in Teachers or Admins are stored
+Books, papers, and videos published by signed-in Admins are stored
 with their files in the backend and shared across accounts. Home and Library
 refresh the shared resource list automatically while open and when the tab
-regains focus. Teachers can delete their own published resources. Teacher
-accounts can create and delete their own upcoming events from the Discover
-sidebar; events are visible to signed-in users on the same backend. Students
+regains focus. Admins can delete published resources and manage upcoming events;
+events are visible to signed-in users on the same backend. Students
 can opt in to event-start reminders, which appear as browser notifications when
-permitted or as in-app notifications while Learn Hub is open. Students also see
-suggested Teacher accounts in Discover and can follow them.
+permitted or as in-app notifications while Learn Hub is open.
 
 ### Roles and access checks
 
-The backend stores each account's role and returns it from sign-in and
-`/api/auth/me`. Signup creates a Student or Teacher account based on the
-registration form; Admin is never an option on public registration.
+The backend stores each account's role (`Student` or `Admin`) and returns it from sign-in and
+`/api/auth/me`. Public signup at `/register` creates a `Student` account, while Admin accounts are created via `/admin/register`.
 
 Students can publish question or image posts in Discover, rate books, ask
 questions about books, and interact with Discover posts. Book ratings and
-questions are stored in the current browser. Teachers can answer book
-questions, follow and be followed, and publish resources after an Admin verifies
-their account. Student accounts cannot be followed. Admins can assign account
-roles and verify Teacher accounts from the protected dashboard. Resource upload
+questions are stored in the current browser. Only Admins can upload and publish learning resources. Resource upload
 checks are enforced by the backend as well as the frontend.
 
-Admins use the separate `/admin/login` page and `/admin` workspace for platform
-analytics, account access management, report moderation, profile details, and
+Admins use the `/admin/login` and `/admin/register` pages and `/admin` workspace for platform
+analytics, resource uploading, account access management, report moderation, profile details, and
 local dashboard preferences. Access Management provides account search and role
-filters alongside role assignment and Teacher verification. The normal
+filters. The normal
 `/login` page and `/api/auth/login` endpoint reject Admin accounts. Analytics
 are loaded from the Admin-protected
 `GET /api/auth/admin/analytics` endpoint. Admin-only account endpoints list
-accounts (`GET /api/auth/users`) and assign Student or Teacher roles
-(`PATCH /api/auth/users/:id/role`). Submitted Discover post reports can be
+accounts (`GET /api/auth/users`). Submitted Discover post reports can be
 reviewed with `GET /api/social/reports` and resolved with
 `PATCH /api/social/reports/:id/status`.
 
@@ -209,14 +202,11 @@ signup and the role-management endpoint cannot create Admin accounts.
 - Pamphlets.
 - Revision guides.
 - School publications.
-- Teacher explanations.
 - Video tutorials.
 
 ### Account types
 
 - Students.
-- Teachers.
-- Schools or organizations.
 - Platform administrators.
 
 ### Student features
@@ -233,18 +223,6 @@ signup and the role-management endpoint cannot create Admin accounts.
 - Follow school profiles.
 - Receive school and resource notifications.
 - Receive personalized recommendations.
-
-### Teacher features
-
-- Register with an approved school.
-- Select a department and subjects taught.
-- Publish past papers.
-- Publish subject notes.
-- Publish video tutorials.
-- Answer student questions.
-- Answer questions related to books.
-- Mark answers correct where authorized.
-- Follow school profiles.
 
 ### School features
 
@@ -294,7 +272,7 @@ Biology · Science Department
 3 answers · 12 likes
 ```
 
-The publisher receives a notification when a question is posted about a published resource. Teachers and other permitted users can answer, while authorized teachers and heads of department can mark answers as correct.
+The publisher receives a notification when a question is posted about a published resource. Admins can answer and moderate resource questions.
 
 ---
 
@@ -348,8 +326,6 @@ The Profile page contains personal information, school membership, department in
 
 | Account type | Books | Past papers | Notes | Videos | Questions |
 |---|---:|---:|---:|---:|---:|
-| School | Yes | Yes | Yes | Yes | No |
-| Teacher | No | Yes | Yes | Yes | Answers |
 | Student | No | No | No | No | Yes |
 | Administrator | Yes | Yes | Yes | Yes | Moderation |
 
@@ -357,21 +333,11 @@ The Profile page contains personal information, school membership, department in
 
 Every resource displays its publisher.
 
-School-published resource:
+Admin-published resource:
 
 ```text
 Published by:
-Lilongwe Secondary School
-Verified school publisher
-```
-
-Teacher-published resource:
-
-```text
-Published by:
-Peter Banda
-Teacher · Science Department
-Lilongwe Secondary School
+Learn Hub Administrator
 ```
 
 ---
@@ -387,19 +353,6 @@ Students provide:
 - Optional department selection.
 - School.
 - Registration number where required.
-- Email address.
-- Phone number.
-- Password.
-
-### Teacher registration
-
-Teachers provide:
-
-- Full name.
-- School.
-- Department.
-- Subjects taught.
-- Staff number where applicable.
 - Email address.
 - Phone number.
 - Password.
@@ -439,7 +392,7 @@ Account activation
 
 ## Profile Editing Rules
 
-Students and teachers may edit permitted profile information once every six months.
+Students may edit permitted profile information once every six months.
 
 Schools may edit their main profile information once every two years. Emergency changes to official contact information should use a separate verification and approval process.
 
@@ -581,25 +534,13 @@ Administration
 
 ### Registration
 
-- Users can register as students, teachers, or schools.
+- Users can register as students (via `/register`) or administrators (via `/admin/register`).
 - Required fields are validated.
 - Email and phone verification work.
 - Students can select zero or more departments.
-- Teachers can select departments and subjects.
-- Schools can upload logos and cover images.
-
-### Profiles
-
-- Students and teachers can edit permitted fields according to the six-month rule.
-- Schools can edit profile information according to the two-year rule.
-- Users cannot edit another user’s profile.
-- Roles and school memberships require authorization.
-
 ### Publishing
 
 - Schools can publish books and official materials.
-- Teachers can publish past papers, notes, and videos.
-- Teachers cannot publish books when book publishing is restricted.
 - Every resource displays the correct publisher.
 - Resource metadata is stored correctly.
 - Resource versions can be recorded.
@@ -634,8 +575,7 @@ Administration
 - Students can ask questions about specific books.
 - Book and publisher information is attached automatically.
 - Publishers receive relevant notifications.
-- Teachers can answer permitted questions.
-- Authorized teachers and HODs can mark answers correct.
+- Administrators can answer and moderate questions.
 - Users can like questions and answers.
 
 ---
