@@ -608,3 +608,25 @@ Submit a pull request
 ## Project Status
 
 Learn Hub was developed as a school mini-project. The React frontend, Express/SQLite backend, and Python search/AI assistant service are implemented and runnable locally using the startup scripts.
+
+---
+
+## Screenshots
+
+Application screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
+
+### User Home Page
+
+![User Home Page](docs/screenshots/User%20Home%20Page.jpeg)
+
+### Library
+
+![Library](docs/screenshots/Library.jpeg)
+
+### Admin Home Dashboard
+
+![Admin Home Dashboard](docs/screenshots/Admin%20Home%20Dashboard.jpeg)
+
+### Admin Access Management Dashboard
+
+![Admin Access Management Dashboard](docs/screenshots/Admin%20Access%20Management%20Dashboard.jpeg)
