@@ -1,10 +1,49 @@
-# LearnHub
+<div align="center">
+  <img src="src/assets/learnhub-logo.png" alt="LearnHub Logo" width="120" />
+  <h1>LearnHub</h1>
+  <p>
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+    <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  </p>
+</div>
 
 ## Digital Educational Library Platform for Secondary Schools in Malawi
 
 Learn Hub is a digital educational library platform designed to improve access to organized learning and teaching resources for secondary schools in Malawi. The platform allows verified schools and teachers to publish educational materials while students and teachers can discover, read, save, download, and discuss resources.
 
 The platform focuses on books, past examination papers, subject notes, pamphlets, revision guides, and educational video tutorials. It also provides school profiles, personalized recommendations, personal libraries, school updates, and student questions linked to learning resources.
+
+---
+
+## Screenshots
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <strong>User Home Page</strong><br />
+      <img src="docs/screenshots/User%20Home%20Page.jpeg" alt="User Home Page" width="420" />
+    </td>
+    <td align="center">
+      <strong>Library</strong><br />
+      <img src="docs/screenshots/Library.jpeg" alt="Library" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Admin Home Dashboard</strong><br />
+      <img src="docs/screenshots/Admin%20Home%20Dashboard.jpeg" alt="Admin Home Dashboard" width="420" />
+    </td>
+    <td align="center">
+      <strong>Admin Access Management Dashboard</strong><br />
+      <img src="docs/screenshots/Admin%20Access%20Management%20Dashboard.jpeg" alt="Admin Access Management Dashboard" width="420" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -609,24 +648,3 @@ Submit a pull request
 
 Learn Hub was developed as a school mini-project. The React frontend, Express/SQLite backend, and Python search/AI assistant service are implemented and runnable locally using the startup scripts.
 
----
-
-## Screenshots
-
-Application screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
-
-### User Home Page
-
-![User Home Page](docs/screenshots/User%20Home%20Page.jpeg)
-
-### Library
-
-![Library](docs/screenshots/Library.jpeg)
-
-### Admin Home Dashboard
-
-![Admin Home Dashboard](docs/screenshots/Admin%20Home%20Dashboard.jpeg)
-
-### Admin Access Management Dashboard
-
-![Admin Access Management Dashboard](docs/screenshots/Admin%20Access%20Management%20Dashboard.jpeg)
