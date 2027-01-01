@@ -27,6 +27,7 @@ import {
   SettingsPanel,
 } from "../components/admin/AdminPanels";
 import ReviewView from "../components/scholastic/ReviewView";
+import PublisherStudioPage from "./PublisherStudioPage";
 import ResourceFilePreview from "../components/ResourceFilePreview";
 import logo from "../assets/learnhub-logo.png";
 import "./AdminDashboard.css";
@@ -89,16 +90,6 @@ export default function AdminDashboard() {
   const [resourcePreview, setResourcePreview] = useState(null);
   const [resourcePreviewLoading, setResourcePreviewLoading] = useState(false);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const [uploadError, setUploadError] = useState("");
-  const [uploadFile, setUploadFile] = useState(null);
-  const [uploadForm, setUploadForm] = useState({
-    title: "",
-    postType: "Book",
-    subject: "",
-    formLevel: "Form 4",
-    description: "",
-  });
   const [resourceReviewFilter, setResourceReviewFilter] = useState("Pending review");
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -639,7 +630,6 @@ export default function AdminDashboard() {
                 type="button"
                 className="admin-dashboard-button refresh-button"
                 onClick={() => {
-                  setUploadError("");
                   setIsUploadOpen(true);
                 }}
               >
@@ -679,7 +669,6 @@ export default function AdminDashboard() {
                 type="button"
                 className="admin-dashboard-button refresh-button"
                 onClick={() => {
-                  setUploadError("");
                   setIsUploadOpen(true);
                 }}
               >
@@ -815,152 +804,41 @@ export default function AdminDashboard() {
           className="resource-preview-backdrop"
           role="presentation"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !isUploading) {
-              setIsUploadOpen(false);
-            }
+            if (event.target === event.currentTarget) setIsUploadOpen(false);
           }}
         >
           <section
-            className="resource-preview-dialog admin-upload-dialog"
+            className="resource-preview-dialog"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="admin-upload-title"
+            style={{ width: "min(960px, 100%)", maxHeight: "90vh", overflow: "auto" }}
           >
-            <header className="resource-preview-header">
-              <div>
-                <span className="eyebrow">Admin upload</span>
-                <h2 id="admin-upload-title">Upload resource</h2>
-                <p>Publish a book, past paper, notes, or video directly.</p>
-              </div>
-              <button
-                type="button"
-                className="resource-preview-close"
-                aria-label="Close upload modal"
-                onClick={() => !isUploading && setIsUploadOpen(false)}
-              >
-                ×
-              </button>
-            </header>
-            <form
-              onSubmit={async (event) => {
-                event.preventDefault();
-                setUploadError("");
-                setIsUploading(true);
-                try {
-                  await submitResource({
-                    userId: user?.id,
-                    postType: uploadForm.postType,
-                    values: {
-                      title: uploadForm.title,
-                      subject: uploadForm.subject,
-                      formLevel: uploadForm.formLevel,
-                      description: uploadForm.description,
-                    },
-                    file: uploadFile,
-                  });
-                  setIsUploadOpen(false);
-                  setUploadFile(null);
-                  setUploadForm({
-                    title: "",
-                    postType: "Book",
-                    subject: "",
-                    formLevel: "Form 4",
-                    description: "",
-                  });
-                  void loadResourceReviews();
-                  void loadAnalytics();
-                } catch (err) {
-                  setUploadError(err.message || "Unable to upload resource.");
-                } finally {
-                  setIsUploading(false);
-                }
-              }}
-              className="admin-upload-form"
+            <button
+              type="button"
+              className="resource-preview-close"
+              aria-label="Close upload modal"
+              onClick={() => setIsUploadOpen(false)}
+              style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}
             >
-              <label className="admin-upload-field">
-                <span>Title</span>
-                <input
-                  type="text"
-                  required
-                  value={uploadForm.title}
-                  onChange={(e) => setUploadForm((prev) => ({ ...prev, title: e.target.value }))}
-                  placeholder="e.g. MSCE Biology Notes"
-                />
-              </label>
-              <div className="admin-upload-row">
-                <label className="admin-upload-field">
-                  <span>Type</span>
-                  <select
-                    value={uploadForm.postType}
-                    onChange={(e) => setUploadForm((prev) => ({ ...prev, postType: e.target.value }))}
-                  >
-                    <option value="Book">Book</option>
-                    <option value="Past Paper">Past Paper</option>
-                    <option value="Notes">Notes</option>
-                    <option value="Video">Video</option>
-                  </select>
-                </label>
-                <label className="admin-upload-field">
-                  <span>Form / Class</span>
-                  <select
-                    value={uploadForm.formLevel}
-                    onChange={(e) => setUploadForm((prev) => ({ ...prev, formLevel: e.target.value }))}
-                  >
-                    <option value="Form 1">Form 1</option>
-                    <option value="Form 2">Form 2</option>
-                    <option value="Form 3">Form 3</option>
-                    <option value="Form 4">Form 4</option>
-                  </select>
-                </label>
-              </div>
-              <label className="admin-upload-field">
-                <span>Subject</span>
-                <input
-                  type="text"
-                  required
-                  value={uploadForm.subject}
-                  onChange={(e) => setUploadForm((prev) => ({ ...prev, subject: e.target.value }))}
-                  placeholder="e.g. Biology"
-                />
-              </label>
-              <label className="admin-upload-field">
-                <span>Description</span>
-                <textarea
-                  rows={3}
-                  value={uploadForm.description}
-                  onChange={(e) => setUploadForm((prev) => ({ ...prev, description: e.target.value }))}
-                  placeholder="Brief summary of this resource"
-                />
-              </label>
-              <label className="admin-upload-field">
-                <span>File (PDF, DOCX, or Video)</span>
-                <input
-                  type="file"
-                  required
-                  onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
-                />
-              </label>
-              {uploadError && (
-                <p role="alert" className="admin-upload-error">{uploadError}</p>
-              )}
-              <div className="admin-upload-actions">
-                <button
-                  type="button"
-                  className="admin-dashboard-button"
-                  onClick={() => setIsUploadOpen(false)}
-                  disabled={isUploading}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="admin-dashboard-button refresh-button"
-                  disabled={isUploading}
-                >
-                  {isUploading ? "Uploading..." : "Upload resource"}
-                </button>
-              </div>
-            </form>
+              ×
+            </button>
+            <PublisherStudioPage
+              onNavigate={() => {}}
+              onAction={(msg) => showAction(msg)}
+              onSubmitResource={async ({ postType, values, file }) => {
+                const resource = await submitResource({
+                  userId: user?.id,
+                  postType,
+                  values,
+                  file,
+                });
+                setIsUploadOpen(false);
+                void loadResourceReviews();
+                void loadAnalytics();
+                return resource;
+              }}
+              publisherName={user?.name || "Admin"}
+            />
           </section>
         </div>
       )}

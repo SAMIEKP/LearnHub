@@ -7,8 +7,6 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { Document as PdfDocument, Page as PdfPage, pdfjs } from "react-pdf";
 import LearnHubAssistant from "./components/LearnHubAssistant";
 import ResourceSearch from "./components/ResourceSearch";
@@ -75,12 +73,12 @@ import { renderAsync as renderDocx } from "docx-preview";
 import ScholasticHub from "./components/ScholasticHub";
 import EventsPanel from "./components/EventsPanel";
 import MobileCommentSheet from "./components/MobileCommentSheet";
-import FileDropzone from "./components/FileDropzone";
 import BookQuestionsPanel from "./components/BookQuestionsPanel";
 import BookStudentRating from "./components/BookStudentRating";
 import { useAppStore } from "./store/useAppStore";
 import AuthPage from "./pages/AuthPage";
 import Login from "./pages/Login";
+import PublisherStudioPage from "./pages/PublisherStudioPage";
 import {
   readLocalProfile,
   refreshLocalSession,
@@ -158,10 +156,10 @@ function ContentThumbnail({
           target="_blank"
           rel="noreferrer"
           aria-label={`Image credit: ${credit || "Wikimedia Commons"}${license ? `, ${license}` : ""}`}
-          title={`${credit || "Wikimedia Commons"}${license ? ` · ${license}` : ""}`}
+          title={`${credit || "Wikimedia Commons"}${license ? ` Â· ${license}` : ""}`}
         >
           {credit || "Image source"}
-          {license ? ` · ${license}` : ""}
+          {license ? ` Â· ${license}` : ""}
         </a>
       )}
     </>
@@ -537,7 +535,7 @@ function HeaderActions({
                       removeNotification(notification.id)
                     }
                   >
-                    ×
+                    Ã—
                   </button>
                 </div>
               ))
@@ -791,7 +789,7 @@ function SettingsPage({
               ...defaultCurrentUser,
               name: profileDetails.name,
               initials: profileInitials,
-              role: `${profileDetails.role} · ${profileDetails.form}`,
+              role: `${profileDetails.role} Â· ${profileDetails.form}`,
               school: profileDetails.school,
               image: profileDetails.image,
             }}
@@ -865,7 +863,7 @@ function SettingsPage({
                   </span>
                   <h3>{profileDetails.name}</h3>
                   <p>
-                    {profileDetails.role} · {profileDetails.school} ·{" "}
+                    {profileDetails.role} Â· {profileDetails.school} Â·{" "}
                     {profileDetails.form}
                   </p>
                   <small>Learn Hub account</small>
@@ -1216,8 +1214,8 @@ function SettingsPage({
               <div className="recommendation-note">
                 <IconCompass size={17} />
                 <span>
-                  Recommendations may include “Recommended because you selected
-                  Science” or “New from your school.”
+                  Recommendations may include â€œRecommended because you selected
+                  Scienceâ€ or â€œNew from your school.â€
                 </span>
               </div>
               <button
@@ -1445,7 +1443,7 @@ function SettingsPage({
                 A digital educational library for secondary schools in Malawi.
               </p>
               <span className="version-label">
-                Version 1.0.0 · Build 2026.09.20
+                Version 1.0.0 Â· Build 2026.09.20
               </span>
               <div className="link-row">
                 <span>Terms of use</span>
@@ -1484,7 +1482,7 @@ function SettingsPage({
                 aria-label="Close school request"
                 onClick={closeSchoolRequest}
               >
-                ×
+                Ã—
               </button>
             </div>
             <p>
@@ -1535,7 +1533,7 @@ function SettingsPage({
                 className="primary-button"
                 disabled={schoolRequestBusy}
               >
-                {schoolRequestBusy ? "Submitting…" : "Submit request"}
+                {schoolRequestBusy ? "Submittingâ€¦" : "Submit request"}
               </button>
             </div>
           </form>
@@ -1660,7 +1658,7 @@ function ResourceListPage({ title, items, onNavigate, onOpenResource, collection
           <section className="profile-editor collection-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="add-collection-resources-title">
             <div className="profile-editor-heading">
               <div><span className="eyebrow">{title}</span><h2 id="add-collection-resources-title">Add resources</h2><p>Select library resources to add to this folder.</p></div>
-              <button type="button" className="modal-close" aria-label="Cancel adding resources" onClick={() => setShowAddResources(false)}>×</button>
+              <button type="button" className="modal-close" aria-label="Cancel adding resources" onClick={() => setShowAddResources(false)}>Ã—</button>
             </div>
             <div className="collection-resource-picker">
               {!availableResources.length && <p>There are no additional resources available to add.</p>}
@@ -1685,7 +1683,7 @@ function ResourceListPage({ title, items, onNavigate, onOpenResource, collection
                 } finally {
                   setAddingResources(false);
                 }
-              }}>{addingResources ? 'Adding…' : 'Done'}</button>
+              }}>{addingResources ? 'Addingâ€¦' : 'Done'}</button>
             </div>
           </section>
         </div>
@@ -1737,8 +1735,8 @@ function BookDetailsPage({
     target_role: resource.contributorRole || "Teacher",
     target_school: resource.school || "",
   };
-  const form = resource.meta?.match(/Form[s]? [^·]+/)?.[0] || "Forms 3–4";
-  const currentSubject = resource.meta?.split("·")[0]?.trim().toLowerCase();
+  const form = resource.meta?.match(/Form[s]? [^Â·]+/)?.[0] || "Forms 3â€“4";
+  const currentSubject = resource.meta?.split("Â·")[0]?.trim().toLowerCase();
   const currentForm = (resource.form || "").trim().toLowerCase();
   const related = Array.from(new Map(
     [...resourceCatalog, ...resources]
@@ -1803,13 +1801,13 @@ function BookDetailsPage({
               </span>
             </p>
             <div className="book-meta-line">
-              <span>{resource.meta || "Biology · Science · Forms 3–4"}</span>
+              <span>{resource.meta || "Biology Â· Science Â· Forms 3â€“4"}</span>
               <span>
-                ★ {ratingSummary.rating || "—"} · {ratingSummary.reviews}{" "}
+                â˜… {ratingSummary.rating || "â€”"} Â· {ratingSummary.reviews}{" "}
                 reviews
               </span>
               <span>
-                {resource.pages || "245"} pages · {resource.year || "2024"}{" "}
+                {resource.pages || "245"} pages Â· {resource.year || "2024"}{" "}
                 edition
               </span>
             </div>
@@ -1844,7 +1842,7 @@ function BookDetailsPage({
                 <div>
                   <span>Your progress</span>
                   <strong>
-                    {resource.progress}% complete ·{" "}
+                    {resource.progress}% complete Â·{" "}
                     {resource.pageInfo || "Page 42"}
                   </strong>
                 </div>
@@ -1890,7 +1888,7 @@ function BookDetailsPage({
                 </span>
                 <span>
                   <b>Subject</b>
-                  {resource.meta?.split("·")[0]?.trim() || "Biology"}
+                  {resource.meta?.split("Â·")[0]?.trim() || "Biology"}
                 </span>
                 <span>
                   <b>Department</b>Sciences &amp; Technology
@@ -1955,7 +1953,7 @@ function BookDetailsPage({
                 </span>
                 <span>
                   <strong>{publisher}</strong>
-                  <small>Teacher contributor · Malawi</small>
+                  <small>Teacher contributor Â· Malawi</small>
                 </span>
               </div>
               <div className="publisher-actions">
@@ -2072,7 +2070,7 @@ function LegacyPublisherPage({ resource, onNavigate, onOpenResource }) {
         <section className="book-info-card publisher-profile-page-card">
           <span className="eyebrow">Verified publisher</span>
           <h2>{publisher}</h2>
-          <p>School publisher · Malawi</p>
+          <p>School publisher Â· Malawi</p>
           <div className="publisher-identity">
             <span className="publisher-avatar">
               {publisher.slice(0, 2).toUpperCase()}
@@ -2182,7 +2180,7 @@ function PublisherPage({
       </header>
       <main className="resource-detail-content publisher-profile-content">
         {error && <p role="alert" className="form-inline-error">{error}</p>}
-        {!overview && !error && <p role="status">Loading publisher profile…</p>}
+        {!overview && !error && <p role="status">Loading publisher profileâ€¦</p>}
         {overview && (
           <>
             <section className="book-info-card publisher-profile-page-card">
@@ -2194,7 +2192,7 @@ function PublisherPage({
                   <span className="eyebrow">{overview.profile.role || "Teacher"} publisher</span>
                   <h2>{publisherName}</h2>
                   {(overview.profile.school || overview.profile.department) && (
-                    <p>{[overview.profile.school, overview.profile.department].filter(Boolean).join(" · ")}</p>
+                    <p>{[overview.profile.school, overview.profile.department].filter(Boolean).join(" Â· ")}</p>
                   )}
                   {overview.profile.bio && <p>{overview.profile.bio}</p>}
                 </div>
@@ -2231,7 +2229,7 @@ function PublisherPage({
                 <div>
                   <span className="eyebrow">Publishing history</span>
                   <h3>Published resources and activity</h3>
-                  <p>Ratings and followers show how learners respond to this publisher’s work.</p>
+                  <p>Ratings and followers show how learners respond to this publisherâ€™s work.</p>
                 </div>
               </div>
               {overview.resources.length ? (
@@ -2249,7 +2247,7 @@ function PublisherPage({
                       <div className="publisher-activity-copy">
                         <span className="eyebrow">{item.resourceType || item.type || "Resource"}</span>
                         <h4>{item.title}</h4>
-                        <p>{[item.subject, item.form].filter(Boolean).join(" · ") || "Learn Hub resource"}</p>
+                        <p>{[item.subject, item.form].filter(Boolean).join(" Â· ") || "Learn Hub resource"}</p>
                         <small>Published {item.submittedDate ? formatDate(item.submittedDate) : "date unavailable"}</small>
                       </div>
                       <div className="publisher-activity-rating">
@@ -2271,462 +2269,6 @@ function PublisherPage({
   );
 }
 
-function PublisherStudioPage({ onNavigate, onAction, onSubmitResource, publisherName = "" }) {
-  const [postType, setPostType] = useState("book");
-  const [step, setStep] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
-  const [submittedReviewStatus, setSubmittedReviewStatus] = useState(null);
-  const [uploadFile, setUploadFile] = useState(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { register, handleSubmit, setValue, watch, reset } = useForm({
-    defaultValues: { type: "book", form: "", publisher: publisherName },
-  });
-  const formData = watch();
-
-  const typeName =
-    postType === "book"
-      ? "Book"
-      : postType === "paper"
-        ? "Past paper"
-        : "Video lesson";
-  const stepSets = {
-    book: [
-      {
-        title: "Choose resource type",
-        fields: [
-          { key: "type", label: "What do you want to post?", kind: "type" },
-        ],
-      },
-      {
-        title: "Basic information",
-        fields: [
-          {
-            key: "title",
-            label: "Book title",
-            placeholder: "Enter the book title",
-          },
-          { key: "subject", label: "Subject or department", kind: "subject" },
-          { key: "form", label: "Class or Form", kind: "form" },
-        ],
-      },
-      {
-        title: "Book details",
-        fields: [
-          { key: "author", label: "Author", placeholder: "Author name" },
-          {
-            key: "publisher",
-            label: "Publisher (your profile)",
-          },
-        ],
-      },
-      {
-        title: "Description and file",
-        fields: [
-          {
-            key: "description",
-            label: "Description",
-            kind: "textarea",
-            placeholder: "Describe what learners will find in this book",
-          },
-          {
-            key: "file",
-            label: "Book file",
-            kind: "file",
-            accept: ".pdf,.epub,.doc,.docx",
-          },
-        ],
-      },
-    ],
-    paper: [
-      {
-        title: "Choose resource type",
-        fields: [
-          { key: "type", label: "What do you want to post?", kind: "type" },
-        ],
-      },
-      {
-        title: "Basic information",
-        fields: [
-          {
-            key: "title",
-            label: "Paper title",
-            placeholder: "Enter the paper title",
-          },
-          { key: "subject", label: "Subject or department", kind: "subject" },
-          { key: "form", label: "Class or Form", kind: "form" },
-        ],
-      },
-      {
-        title: "Exam details",
-        fields: [
-          {
-            key: "board",
-            label: "Exam board",
-            placeholder: "e.g. MANEB or Cambridge",
-          },
-          {
-            key: "year",
-            label: "Exam year",
-            kind: "number",
-            placeholder: "2026",
-          },
-        ],
-      },
-      {
-        title: "Description and file",
-        fields: [
-          {
-            key: "description",
-            label: "Description",
-            kind: "textarea",
-            placeholder: "Describe what learners will find in this paper",
-          },
-          {
-            key: "file",
-            label: "Paper file",
-            kind: "file",
-            accept: ".pdf,.doc,.docx",
-          },
-        ],
-      },
-    ],
-    video: [
-      {
-        title: "Choose resource type",
-        fields: [
-          { key: "type", label: "What do you want to post?", kind: "type" },
-        ],
-      },
-      {
-        title: "Basic information",
-        fields: [
-          {
-            key: "title",
-            label: "Video title",
-            placeholder: "Enter the video title",
-          },
-          { key: "subject", label: "Subject or department", kind: "subject" },
-          { key: "form", label: "Class or Form", kind: "form" },
-        ],
-      },
-      {
-        title: "Lesson details and video file",
-        fields: [
-          {
-            key: "instructor",
-            label: "Instructor",
-            placeholder: "Instructor name",
-          },
-          {
-            key: "duration",
-            label: "Duration",
-            placeholder: "e.g. 45 minutes",
-          },
-          { key: "file", label: "Video file", kind: "file", accept: "video/*" },
-          {
-            key: "description",
-            label: "Description",
-            kind: "textarea",
-            placeholder: "Describe what learners will learn in this video",
-          },
-        ],
-      },
-    ],
-  };
-  const steps = stepSets[postType];
-  const currentStep = steps[step];
-
-  const updateField = (key, value) =>
-    setValue(key, value, { shouldDirty: true });
-  const handleFile = (key, file) => {
-    if (!file) return;
-    const extension = file.name.toLowerCase().split(".").pop();
-    const allowedExtensions =
-      postType === "video"
-        ? ["mp4", "webm", "mov", "avi", "mkv"]
-        : postType === "paper"
-          ? ["pdf", "doc", "docx"]
-          : ["pdf", "epub", "doc", "docx"];
-    const isVideo =
-      postType === "video" &&
-      !file.type.startsWith("image/") &&
-      (file.type.startsWith("video/") || allowedExtensions.includes(extension));
-    const isDocument =
-      postType !== "video" &&
-      allowedExtensions.includes(extension) &&
-      !file.type.startsWith("image/");
-    if (!isVideo && !isDocument) {
-      onAction(
-        `That file type is not allowed for a ${postType}. Images cannot be uploaded.`,
-      );
-      return;
-    }
-    setUploadFile(file);
-    updateField(key, file.name);
-  };
-  const changeType = (event) => {
-    setPostType(event.target.value);
-    setStep(0);
-    setUploadFile(null);
-    reset({ type: event.target.value, form: "", publisher: publisherName });
-  };
-
-  const nextStep = async (data) => {
-    const fields = currentStep.fields.filter((field) => field.key !== "type");
-    const schema = z.object(
-      Object.fromEntries(
-        fields.map((field) => [
-          field.key,
-          z.string().trim().min(1, `${field.label} is required`),
-        ]),
-      ),
-    );
-    const result = schema.safeParse(data);
-    if (!result.success) {
-      onAction(result.error.issues[0]?.message || "Please complete this step.");
-      return;
-    }
-    if (step < steps.length - 1) setStep(step + 1);
-    else {
-      setIsSubmitting(true);
-      try {
-        const result = await onSubmitResource({
-          postType,
-          values: data,
-          file: uploadFile,
-        });
-        onAction(
-          result?.reviewStatus === "pending"
-            ? "Resource submitted for Admin review."
-            : "Resource published to the repository.",
-        );
-        setSubmittedReviewStatus(result?.reviewStatus || "verified");
-        setSubmitted(true);
-      } catch (error) {
-        onAction(
-          error?.error ||
-            error?.message ||
-            "Unable to submit this resource. Please try again.",
-        );
-      } finally {
-        setIsSubmitting(false);
-      }
-    }
-  };
-
-  const renderField = (field) => {
-    if (field.key === "publisher")
-      return (
-        <input
-          {...register(field.key)}
-          type="text"
-          value={publisherName}
-          readOnly
-          aria-readonly="true"
-        />
-      );
-    if (field.kind === "type")
-      return (
-        <select {...register("type")} value={postType} onChange={changeType}>
-          <option value="book">Book</option>
-          <option value="paper">Past paper</option>
-          <option value="video">Video lesson</option>
-        </select>
-      );
-    if (field.kind === "subject")
-      return (
-        <select {...register(field.key)} defaultValue="">
-          <option value="">Choose a subject</option>
-          <option>Science</option>
-          <option>Mathematics</option>
-          <option>Languages</option>
-          <option>Humanities</option>
-          <option>Business</option>
-        </select>
-      );
-    if (field.kind === "form")
-      return (
-        <select {...register(field.key)} defaultValue="">
-          <option value="">Choose a class or Form</option>
-          {["Form 1", "Form 2", "Form 3", "Form 4"].map((form) => (
-            <option key={form} value={form}>{form}</option>
-          ))}
-        </select>
-      );
-    if (field.kind === "textarea")
-      return (
-        <textarea {...register(field.key)} placeholder={field.placeholder} />
-      );
-    if (field.kind === "file")
-      return (
-        <FileDropzone
-          fileName={formData[field.key]}
-          onFile={(file) => handleFile(field.key, file)}
-          disabled={isSubmitting}
-          accept={{
-            [field.accept.includes("video") ? "video/*" : "application/*"]: [],
-          }}
-        />
-      );
-    return (
-      <input
-        {...register(field.key)}
-        type={field.kind || "text"}
-        placeholder={field.placeholder}
-      />
-    );
-  };
-
-  return (
-    <div className="product-page resource-detail-page publish-book-page">
-      <header className="library-header resource-detail-header">
-        <div className="library-header-content">
-          <div className="page-heading">
-            <h1>Post a resource</h1>
-          </div>
-          <HeaderActions onNavigate={onNavigate} />
-        </div>
-      </header>
-      <div
-        className="publish-book-background publish-book-background-top"
-        aria-hidden="true"
-      />
-      <div
-        className="publish-book-background publish-book-background-bottom"
-        aria-hidden="true"
-      />
-      <main className="resource-detail-content">
-        <div className="publish-layout">
-          <section className="book-info-card publish-book-card">
-            <span className="eyebrow">Publisher Studio</span>
-            <h2>
-              {submitted
-                ? `${typeName} submitted`
-                : "Share a resource with Learn Hub"}
-            </h2>
-            <p>
-              {submitted
-                ? submittedReviewStatus === "pending"
-                  ? "Your resource has been submitted for Admin review."
-                  : "Your resource is available on Home and in your library."
-                : "Complete each step to provide the information learners need."}
-            </p>
-            {submitted ? (
-              <div className="publish-success">
-                <span className="publish-success-icon">
-                  <IconCheck size={18} />
-                </span>
-                <strong>Thanks for contributing to Learn Hub.</strong>
-                <small>
-                  {submittedReviewStatus === "pending"
-                    ? "It will appear on Home and in your library once approved."
-                    : "Your resource is saved and available immediately."}
-                </small>
-                <button
-                  type="button"
-                  className="primary-button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setSubmittedReviewStatus(null);
-                    setStep(0);
-                    setUploadFile(null);
-                    reset({ type: postType, form: "", publisher: publisherName });
-                  }}
-                >
-                  Post another resource
-                </button>
-              </div>
-            ) : (
-              <form
-                className="publish-book-form"
-                onSubmit={handleSubmit(nextStep)}
-              >
-                <div
-                  className="publish-step-progress"
-                  aria-label={`Step ${step + 1} of ${steps.length}`}
-                >
-                  {steps.map((item, index) => (
-                    <div
-                      key={item.title}
-                      className={`publish-step-indicator ${index <= step ? "is-current" : ""}`}
-                    >
-                      <span>{index + 1}</span>
-                      <small>{item.title}</small>
-                    </div>
-                  ))}
-                </div>
-                <div className="publish-step-card">
-                  <span className="eyebrow">
-                    Step {step + 1} of {steps.length}
-                  </span>
-                  <h3>{currentStep.title}</h3>
-                  {currentStep.fields.map((field) => (
-                    <label key={field.key}>
-                      {field.label}
-                      {renderField(field)}
-                    </label>
-                  ))}
-                </div>
-                <div className="publish-book-actions">
-                  <button
-                    type="button"
-                    className="outline-button"
-                    disabled={isSubmitting}
-                    onClick={() =>
-                      step === 0 ? onNavigate("home") : setStep(step - 1)
-                    }
-                  >
-                    {step === 0 ? "Cancel" : "Back"}
-                  </button>
-                  <button
-                    type="submit"
-                    className="primary-button"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting
-                      ? "Submitting…"
-                      : step === steps.length - 1
-                        ? `Submit ${postType}`
-                        : "Continue"}
-                  </button>
-                </div>
-              </form>
-            )}
-          </section>
-          <aside className="publish-help-card">
-            <span className="eyebrow">Upload guide</span>
-            <h3>Prepare your resource</h3>
-            <p>Follow these quick tips before you submit.</p>
-            <div className="publish-help-item">
-              <strong>Book</strong>
-              <span>
-                Upload a clear PDF, EPUB, DOC, or DOCX file. Include the author
-                and publisher details.
-              </span>
-            </div>
-            <div className="publish-help-item">
-              <strong>Past paper</strong>
-              <span>
-                Upload a PDF, DOC, or DOCX file and include the exam board and
-                year.
-              </span>
-            </div>
-            <div className="publish-help-item">
-              <strong>Video lesson</strong>
-              <span>
-                Upload an MP4, WebM, MOV, AVI, or MKV file with the instructor
-                and duration.
-              </span>
-            </div>
-            <div className="publish-help-note">
-              <IconCheck size={14} /> Images are not accepted.
-            </div>
-          </aside>
-        </div>
-      </main>
-    </div>
-  );
-}
 
 function ResourceCategoryListPage({ categories, onNavigate, onOpenCategory }) {
   return (
@@ -2799,7 +2341,7 @@ function ResourceDetailPage({
   const isVideo = resourceType === "video";
   const isPaper = resourceType === "paper";
   const currentVideoSubject = String(
-    resource.subject || resource.meta?.split("·")[0] || "",
+    resource.subject || resource.meta?.split("Â·")[0] || "",
   ).trim().toLowerCase();
   const relatedVideos = isVideo
     ? Array.from(
@@ -2878,7 +2420,7 @@ function ResourceDetailPage({
   const videoInformation = [
     { label: "Instructor", value: resource.instructor || resource.author || resource.teacher },
     { label: "Publisher", value: resource.contributorName || resource.school },
-    { label: "Subject", value: resource.subject || resource.meta?.split("·")[0]?.trim() },
+    { label: "Subject", value: resource.subject || resource.meta?.split("Â·")[0]?.trim() },
     { label: "Class / Form", value: resource.form || resource.classForm },
     { label: "Duration", value: resource.duration },
     { label: "Publication year", value: resource.year },
@@ -3235,7 +2777,7 @@ function VideoPlayerPage({ resource, onNavigate, onProgress }) {
     if (!videoRef.current) return;
     videoRef.current.playbackRate = nextRate;
     setPlaybackRate(nextRate);
-    showVideoFeedback(`${nextRate}× speed`, IconPlayerPlay);
+    showVideoFeedback(`${nextRate}Ã— speed`, IconPlayerPlay);
   };
 
   const toggleFullscreen = () => {
@@ -3515,7 +3057,7 @@ function VideoPlayerPage({ resource, onNavigate, onProgress }) {
                     >
                       {[0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => (
                         <option key={rate} value={rate}>
-                          {rate}×
+                          {rate}Ã—
                         </option>
                       ))}
                     </select>
@@ -3537,8 +3079,8 @@ function VideoPlayerPage({ resource, onNavigate, onProgress }) {
                 </div>
               </div>
               <p className="video-keyboard-hint">
-                Shortcuts: Space/K play or pause · ←/→ seek · ↑/↓ volume · M
-                mute · F fullscreen
+                Shortcuts: Space/K play or pause Â· â†/â†’ seek Â· â†‘/â†“ volume Â· M
+                mute Â· F fullscreen
               </p>
             </div>
           )}
@@ -3549,7 +3091,7 @@ function VideoPlayerPage({ resource, onNavigate, onProgress }) {
               {resource.instructor ||
                 resource.author ||
                 "Learn Hub contributor"}
-              {resource.duration ? ` · ${resource.duration}` : ""}
+              {resource.duration ? ` Â· ${resource.duration}` : ""}
             </p>
           </div>
         </section>
@@ -3789,7 +3331,7 @@ function ResourceReaderPage({ resource, returnPage, onNavigate, onProgress }) {
                 loading={
                   <div className="document-loading" role="status">
                     <span className="loading-spinner" aria-hidden="true" />
-                    Loading document…
+                    Loading documentâ€¦
                   </div>
                 }
               >
@@ -4108,7 +3650,7 @@ function ProfilePage({
               ...defaultCurrentUser,
               name: profileDetails.name,
               initials,
-              role: `${profileDetails.role} · ${profileDetails.form}`,
+              role: `${profileDetails.role} Â· ${profileDetails.form}`,
               school: profileDetails.school,
               image: profileDetails.image,
             }}
@@ -4129,13 +3671,13 @@ function ProfilePage({
           <div>
             <h1>{profileName}</h1>
             <p className="profile-role">
-              {profileDetails.role} <span>·</span> {profileDetails.form}
+              {profileDetails.role} <span>Â·</span> {profileDetails.form}
             </p>
             {isOwnProfile && (
               <>
                 <p className="profile-school">
                   <IconSchool size={15} /> {profileDetails.school}{" "}
-                  <span>·</span> {profileDetails.department}
+                  <span>Â·</span> {profileDetails.department}
                 </p>
                 <p className="profile-bio">{profileDetails.bio}</p>
                 <span className="visibility-indicator">
@@ -4277,7 +3819,7 @@ function ProfilePage({
         )}
         {isLoadingProfile && (
           <p className="profile-loading" role="status">
-            Loading profile…
+            Loading profileâ€¦
           </p>
         )}
         {activeTab === "overview" && (
@@ -4468,7 +4010,7 @@ function ProfilePage({
                     <h3>{resource.title}</h3>
                     <p>
                       {resource.subject || resource.meta || "Learning resource"}
-                      {resource.author ? ` · ${resource.author}` : ""}
+                      {resource.author ? ` Â· ${resource.author}` : ""}
                     </p>
                     <button
                       className="outline-button"
@@ -4495,7 +4037,7 @@ function ProfilePage({
                   >
                     <h3>{item.title}</h3>
                     <p>
-                      {item.progress || 0}% complete ·{" "}
+                      {item.progress || 0}% complete Â·{" "}
                       {item.pageInfo || "Reading started"}
                     </p>
                     <button
@@ -4550,7 +4092,7 @@ function ProfilePage({
                   >
                     <h3>Studied {item.title}</h3>
                     <p>
-                      {item.progress || 0}% complete ·{" "}
+                      {item.progress || 0}% complete Â·{" "}
                       {item.pageInfo || "Reading started"}
                     </p>
                   </article>
@@ -4593,7 +4135,7 @@ function ProfilePage({
                 aria-label="Close profile editor"
                 onClick={closeProfileEditor}
               >
-                ×
+                Ã—
               </button>
             </div>
             <div className="profile-editor-avatar">
@@ -4989,7 +4531,7 @@ function AppContent() {
           reminderProcessingRef.current.add(reminderKey);
           try {
             let delivered = deliveredReminderIdsRef.current.has(reminderKey);
-            const detail = `${reminder.title} is starting now${reminder.location ? ` · ${reminder.location}` : ''}`;
+            const detail = `${reminder.title} is starting now${reminder.location ? ` Â· ${reminder.location}` : ''}`;
             if (!delivered && pushNotificationsEnabled && window.Notification && window.Notification.permission === 'granted') {
               try {
                 new window.Notification('Learn Hub event starting', {
@@ -5290,7 +4832,7 @@ function AppContent() {
             .map((part) => part[0])
             .join("")
             .slice(0, 3) || "LH",
-        role: `${authenticatedUser.role || "Student"}${authenticatedUser.form ? ` · ${authenticatedUser.form}` : ""}`,
+        role: `${authenticatedUser.role || "Student"}${authenticatedUser.form ? ` Â· ${authenticatedUser.form}` : ""}`,
         roleValue: authenticatedUser.role || "Student",
       }
     : defaultCurrentUser;
@@ -5701,7 +5243,7 @@ function AppContent() {
         type,
         meta: [resource.subject, resource.topic, resource.form]
           .filter(Boolean)
-          .join(" · "),
+          .join(" Â· "),
       };
     });
     setRecommendationSearches((searches) =>
@@ -5949,7 +5491,7 @@ function AppContent() {
         subject: source.subject,
         topic: source.topic,
         meta:
-          [source.subject, source.topic].filter(Boolean).join(" · ") ||
+          [source.subject, source.topic].filter(Boolean).join(" Â· ") ||
           "Approved Learn Hub resource",
         image: "",
       },
@@ -6053,7 +5595,7 @@ function AppContent() {
       title: values.title,
       resourceType: postType,
       type: postType,
-      meta: `${values.subject || "General"} · Learn Hub submission`,
+      meta: `${values.subject || "General"} Â· Learn Hub submission`,
       author: values.author || values.instructor || "Learn Hub contributor",
       school: currentUser.school || "Learn Hub community",
       subject: values.subject || "General",
@@ -7623,7 +7165,7 @@ function AppContent() {
       /^Manage downloads/i.test(label)
     ) {
       navigateTo("library");
-      showAction("Opening your library…");
+      showAction("Opening your libraryâ€¦");
     } else if (/^View all papers/i.test(label)) {
       openCollection(
         "Past papers",
@@ -7663,7 +7205,7 @@ function AppContent() {
       )
     ) {
       navigateTo("discover");
-      showAction("Opening Discover…");
+      showAction("Opening Discoverâ€¦");
     } else if (/^(Edit profile|View profile)/i.test(label)) {
       navigateTo("profile");
     } else if (/^(Settings|Review privacy settings)/i.test(label)) {
@@ -8074,7 +7616,7 @@ function AppContent() {
                               <h3 className="continue-title">{item.title}</h3>
                               <p className="continue-author">
                                 {item.author || "Learn Hub contributor"}
-                                {item.school ? ` · ${item.school}` : ""}
+                                {item.school ? ` Â· ${item.school}` : ""}
                               </p>
                               <p className="continue-chapter">
                                 {item.pageInfo ||
@@ -8255,7 +7797,7 @@ function AppContent() {
                               <span className="kindle-meta-tag">
                                 {[book.subject, book.topic, book.form]
                                   .filter(Boolean)
-                                  .join(" · ") || book.meta}
+                                  .join(" Â· ") || book.meta}
                               </span>
                               <h3 className="kindle-title" title={book.title}>
                                 {book.title}
@@ -8520,7 +8062,7 @@ function AppContent() {
                               {item.title}
                             </h3>
                             <p className="kindle-author">
-                              {item.school} · {item.location}
+                              {item.school} Â· {item.location}
                             </p>
                             <div className="followers-count-tag">
                               <span>
@@ -8865,7 +8407,7 @@ function AppContent() {
                             <div className="kindle-info">
                               <div className="kindle-meta-row">
                                 <span className="kindle-meta-tag">
-                                  {item.subject} · {item.level}
+                                  {item.subject} Â· {item.level}
                                 </span>
                                 <div className="kindle-rating">
                                   <span className="star-icon">
@@ -8905,7 +8447,7 @@ function AppContent() {
             </header>
             <main className="resource-detail-content">
               <div className="resource-search-summary">
-                <span>Resources matching “{searchPageQuery}”</span>
+                <span>Resources matching â€œ{searchPageQuery}â€</span>
                 {searchCategoryLabel && <span>Filtered by {searchCategoryLabel}</span>}
               </div>
               {(() => {
@@ -8960,7 +8502,7 @@ function AppContent() {
                           resource.meta ||
                           [resource.subject, resource.form, resource.topic]
                             .filter(Boolean)
-                            .join(" · ") ||
+                            .join(" Â· ") ||
                           "Learn Hub resource";
                         return (
                           <article
@@ -9352,7 +8894,7 @@ function AppContent() {
                                 type="button"
                                 className="library-action-btn"
                                 onClick={async () => {
-                                  if (!window.confirm(`Delete the “${item.name}” collection?`)) return;
+                                  if (!window.confirm(`Delete the â€œ${item.name}â€ collection?`)) return;
                                   try {
                                     await deleteResourceCollection(item.id);
                                     setPersonalCollections((current) => current.filter((collection) => collection.id !== item.id));
@@ -9401,7 +8943,7 @@ function AppContent() {
                               {item.type}
                             </span>
                             <span className="library-completed-badge">
-                              ✓ Completed
+                              âœ“ Completed
                             </span>
                           </div>
                           <div className="library-info">
@@ -9759,13 +9301,13 @@ function AppContent() {
                         aria-label="Dismiss error"
                         onClick={() => setFeedError("")}
                       >
-                        ×
+                        Ã—
                       </button>
                     </div>
                   )}
                   {feedLoading && feedDataReady && (
                     <div className="feed-loading" role="status">
-                      Saving your change…
+                      Saving your changeâ€¦
                     </div>
                   )}
 
@@ -9795,7 +9337,7 @@ function AppContent() {
                               aria-label="Close create post"
                               onClick={closeCreatePost}
                             >
-                              ×
+                              Ã—
                             </button>
                           </div>
                           <div className="discover-post-author">
@@ -9963,7 +9505,7 @@ function AppContent() {
                                         <strong>Add image</strong>
                                         <span>
                                           Drag an image here or click to choose
-                                          · JPG, PNG, WEBP, GIF · max 5 MB
+                                          Â· JPG, PNG, WEBP, GIF Â· max 5 MB
                                         </span>
                                       </div>
                                     )}
@@ -10173,7 +9715,7 @@ function AppContent() {
                           post.author === currentUser.name;
                         const isTeacherAuthor =
                           typeof authorRole === "string" &&
-                          authorRole.split(/[· ]/)[0] === "Teacher";
+                          authorRole.split(/[Â· ]/)[0] === "Teacher";
                         const personFollow = {
                           target_type: "person",
                           target_key:
@@ -10261,7 +9803,7 @@ function AppContent() {
                                     )
                                   }
                                 >
-                                  •••
+                                  â€¢â€¢â€¢
                                 </button>
                                 {postMenuOpen === post.id && (
                                   <div className="feed-post-menu-popover">
@@ -10671,7 +10213,7 @@ function AppContent() {
                                               <p>
                                                 {comment.content}
                                                 {comment.edited && (
-                                                  <em> · edited</em>
+                                                  <em> Â· edited</em>
                                                 )}
                                               </p>
                                             </div>
@@ -10691,7 +10233,7 @@ function AppContent() {
                                             >
                                               {comment.liked ? "Liked" : "Like"}
                                               {comment.likes > 0
-                                                ? ` · ${comment.likes}`
+                                                ? ` Â· ${comment.likes}`
                                                 : ""}
                                             </button>
                                             <button
@@ -10752,7 +10294,7 @@ function AppContent() {
                                                     <p>
                                                       {reply.content}
                                                       {reply.edited && (
-                                                        <em> · edited</em>
+                                                        <em> Â· edited</em>
                                                       )}
                                                     </p>
                                                   </div>
@@ -10776,7 +10318,7 @@ function AppContent() {
                                                         ? "Liked"
                                                         : "Like"}
                                                       {reply.likes > 0
-                                                        ? ` · ${reply.likes}`
+                                                        ? ` Â· ${reply.likes}`
                                                         : ""}
                                                     </button>
                                                     {reply.authorId ===
@@ -10873,7 +10415,7 @@ function AppContent() {
                       className="feed-infinite-loading"
                       role="status"
                     >
-                      Loading more posts…
+                      Loading more postsâ€¦
                     </div>
                   )}
                 </main>
@@ -11490,7 +11032,7 @@ function AppContent() {
               <div className="discover-reel-info">
                 <strong>{activeReelPost.title}</strong>
                 <span>
-                  {activeReelPost.author} · {activeReelPost.school}
+                  {activeReelPost.author} Â· {activeReelPost.school}
                 </span>
                 <small>Swipe or scroll for the next video</small>
               </div>
@@ -11543,7 +11085,7 @@ function AppContent() {
                     aria-label="Close report dialog"
                     onClick={closeFeedDialogs}
                   >
-                    ×
+                    Ã—
                   </button>
                 </div>
                 <p>
@@ -11603,7 +11145,7 @@ function AppContent() {
                     aria-label="Close confirmation"
                     onClick={closeFeedDialogs}
                   >
-                    ×
+                    Ã—
                   </button>
                 </div>
                 <p>
